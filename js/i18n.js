@@ -1,0 +1,53 @@
+// Korean is written in the page. English and Japanese replace it before anything animates.
+const T = {
+  en: {
+    'menu': 'Menu', 'nav.process': 'Process', 'nav.work': 'What we do', 'nav.founder': 'Founder', 'nav.notice': 'Notices', 'nav.ask': 'Contact',
+    'hero.sub': 'From raw pigment to finished product,<br>we take care of every step of colour cosmetics.',
+    's1': 'Raw', 's2': 'Weigh', 's3': 'Make', 's4': 'Fill', 's5': 'Check', 's6': 'Pack', 's7': 'Ready',
+    'c2': 'Every formula is set by the scale, not by feel.',
+    'c3': 'We mix, then lift a little out to check the shade.',
+    'c4': 'The same beaker becomes a lipstick; the gloss goes into its bottle.',
+    'work.h': 'Brands only need<br>to talk to Judd Labo',
+    'w1.h': 'Development', 'w1.p': 'We propose textures and shades, match colours and make samples. Quotes within two working days.',
+    'w2.h': 'Quality', 'w2.p': 'Pre-production approval, in-line checks and final inspection, sent with a photo report.',
+    'w3.h': 'Supply', 'w3.p': 'Delivered as finished goods, from component and carton to label, with help on shipping and customs.',
+    'work.note': 'Made with production partners we choose and manage ourselves.', 'work.time': 'From brief to first delivery usually takes three to six months, depending on the item and volume.',
+    'f.name': 'Judd Oh',
+    'f.p': 'For sixteen years I developed colour cosmetics on the manufacturing (ODM) side and brought them to market with global brands. Judd Labo turns that experience into one job: choosing the right factory and making it build to the brand’s standard.',
+    'ct.p': 'Tell us what you want to make.<br>We reply within two working days of receiving your brief.', 'ct.btn': 'Send an email',
+    'i.co': 'Company', 'i.addr': 'Address', 'i.addrv': '608, 398 Seocho-daero, Seocho-gu, Seoul', 'i.mail': 'Email', 'i.ig': 'Instagram',
+  },
+  ja: {
+    'menu': 'メニュー', 'nav.process': '工程', 'nav.work': '事業内容', 'nav.founder': '代表', 'nav.notice': '公告', 'nav.ask': 'お問い合わせ',
+    'hero.sub': '原料から完成品まで、<br>色彩化粧品のすべての工程を担います。',
+    's1': '原料', 's2': '秤量', 's3': '製造', 's4': '充填', 's5': '検品', 's6': '包装', 's7': '完成',
+    'c2': '処方は感覚ではなく、はかりで合わせます。',
+    'c3': '色が決まるまで混ぜ、少しすくって確かめます。',
+    'c4': '同じビーカーからリップスティックへ。グロスはボトルに充填します。',
+    'work.h': 'ブランドのご相談は、<br>Judd Laboひとつで',
+    'w1.h': '開発', 'w1.p': 'テクスチャーと色をご提案し、調色とサンプルを仕上げます。お見積りは2営業日以内にご返信します。',
+    'w2.h': '品質', 'w2.p': '量産前のサンプル承認、生産中の確認、出荷前検査。写真付きの検査報告書をお送りします。',
+    'w3.h': '供給', 'w3.p': '容器、化粧箱、ラベルまで完成品で納品し、輸送と通関もサポートします。',
+    'work.note': '自ら選び、管理する生産パートナーとともにつくります。', 'work.time': 'ブリーフから初回納品までは通常3〜6か月。品目と数量によって変わります。',
+    'f.name': 'オ・ソジュン',
+    'f.p': '化粧品製造（ODM）の現場で16年間、色彩化粧品を開発し、グローバルブランドとともに市場へ送り出してきました。Judd Laboはその経験から、最適な工場を選び、ブランドの基準どおりにつくらせる会社です。',
+    'ct.p': 'つくりたい製品をお聞かせください。<br>ブリーフを受け取ってから2営業日以内にご返信します。', 'ct.btn': 'メールを送る',
+    'i.co': '会社名', 'i.addr': '所在地', 'i.addrv': 'ソウル特別市瑞草区瑞草大路398、608号', 'i.mail': 'メール', 'i.ig': 'Instagram',
+  },
+};
+const LABEL = { ko: '언어', en: 'Language', ja: '言語' };
+
+let lang = new URLSearchParams(location.search).get('lang');
+if(!T[lang] && lang !== 'ko'){
+  try { lang = localStorage.getItem('jl-lang'); } catch(e){ lang = null; }
+  if(!T[lang] && lang !== 'ko'){ const n = (navigator.language || 'ko').slice(0, 2); lang = n === 'ja' ? 'ja' : n === 'ko' ? 'ko' : 'en'; }
+}
+try { localStorage.setItem('jl-lang', lang); } catch(e){}
+document.documentElement.lang = lang;
+if(T[lang]){
+  const d = T[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => { const v = d[el.dataset.i18n]; if(v != null) el.innerHTML = v; });
+}
+document.querySelectorAll('.lang a').forEach(a => { a.toggleAttribute('aria-current', a.dataset.l === lang); });
+const g = document.querySelector('.lang'); if(g) g.setAttribute('aria-label', LABEL[lang]);
+export const currentLang = lang;
