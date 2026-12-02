@@ -467,3 +467,13 @@ html:not(.anim) .clip-powder{display:none}
 .talk-cap{margin-top:14px;letter-spacing:.06em}
 .talk-grid>*{min-width:0}
 @media (max-width:900px){.talk-grid{grid-template-columns:1fr}.talk-film{aspect-ratio:4/5}.talk-film video{object-position:50% 62%}}
+.talk-quote{margin:0}
+.talk-quote p{font-weight:300;font-size:clamp(1.45rem,2.5vw,2.35rem);line-height:1.45;letter-spacing:-.02em;color:var(--noir)}
+.talk-quote cite{display:block;margin-top:16px;font-style:normal;font-size:.92rem;color:var(--cherry)}
+.talk-kicker{margin-top:clamp(36px,6vh,64px);font-size:clamp(1.05rem,1.4vw,1.3rem);font-weight:400;color:var(--noir)}
+.talk-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,36px);margin-top:18px}
+.talk-list li{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--noir)}
+.talk-list .n{font-family:var(--lat);font-weight:300;font-size:.85rem;letter-spacing:.14em;color:var(--cherry)}
+.talk-list b{font-weight:500;font-size:1.05rem}
+.talk-list span:last-child{font-size:.92rem;line-height:1.65;color:var(--ink-2)}
+@media (max-width:760px){.talk-list{grid-template-columns:1fr}}
