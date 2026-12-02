@@ -49,11 +49,13 @@ const T = {
 };
 const LABEL = { ko: '언어', en: 'Language', ja: '言語' };
 
-let lang = new URLSearchParams(location.search).get('lang');
-if(!T[lang] && lang !== 'ko'){
-  try { lang = localStorage.getItem('jl-lang'); } catch(e){ lang = null; }
-  if(!T[lang] && lang !== 'ko'){ const n = (navigator.language || 'ko').slice(0, 2); lang = n === 'ja' ? 'ja' : n === 'ko' ? 'ko' : 'en'; }
+// Each language has its own address (/, /en/, /ja/) so search engines can show the right one per country.
+const fromPath = location.pathname.startsWith('/en/') ? 'en' : location.pathname.startsWith('/ja/') ? 'ja' : 'ko';
+const asked = new URLSearchParams(location.search).get('lang');
+if((asked === 'en' || asked === 'ja' || asked === 'ko') && asked !== fromPath){
+  location.replace((asked === 'ko' ? '/' : '/' + asked + '/') + location.hash);
 }
+let lang = fromPath;
 try { localStorage.setItem('jl-lang', lang); } catch(e){}
 document.documentElement.lang = lang;
 if(T[lang]){
