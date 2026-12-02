@@ -125,3 +125,6 @@ function run(){
   gsap.from(mg.chars, { yPercent: 60, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: 0.035, scrollTrigger: { trigger: '.mega', start: 'top 82%' } });
   ST.refresh();
 }
+
+// on-stage film: no autoplay for reduced motion
+if (reduced) document.querySelectorAll('.talk-film video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
