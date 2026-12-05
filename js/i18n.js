@@ -1,7 +1,10 @@
 // Korean is written in the page. English and Japanese replace it before anything animates.
 const T = {
   en: {
-    'menu': 'Menu', 'nav.process': 'Process', 'nav.work': 'What we do', 'nav.founder': 'Founder', 'nav.notice': 'Notices', 'nav.ask': 'Contact',
+    'menu': 'Menu', 'nav.process': 'Process', 'nav.work': 'What we do', 'nav.founder': 'Founder', 'nav.roll': 'Camera roll',
+    'roll.h': 'On the lab desk lately', 'roll.hm': 'Drag the photos around 👆', 'roll.ht': 'Swipe sideways 👉',
+    'r1': 'We’re open', 'r2': 'One of these isn’t a cherry', 'r3': 'Every sample gets a number first', 'r4': 'Every sample ships with a note', 'r5': 'Edges blurred on purpose', 'r6': 'Wide, right up under the eyes', 'r7': 'Glass-like shine', 'r8': 'Melt, pour, set',
+    'ct.dm': 'Email feels like a lot? A DM on Instagram works too 💌', 'nav.notice': 'Notices', 'nav.ask': 'Contact',
     'hero.sub': 'From raw pigment to finished product,<br>we take care of every step of colour cosmetics.',
     's1': 'Raw', 's2': 'Weigh', 's3': 'Make', 's4': 'Fill', 's5': 'Check', 's6': 'Pack', 's7': 'Ready',
     'c2': 'Every formula is set by the scale, not by feel.',
@@ -24,7 +27,10 @@ const T = {
     'i.co': 'Company', 'i.addr': 'Address', 'i.addrv': '608, 398 Seocho-daero, Seocho-gu, Seoul', 'i.mail': 'Email', 'i.ig': 'Instagram',
   },
   ja: {
-    'menu': 'メニュー', 'nav.process': '工程', 'nav.work': '事業内容', 'nav.founder': '代表', 'nav.notice': '公告', 'nav.ask': 'お問い合わせ',
+    'menu': 'メニュー', 'nav.process': '工程', 'nav.work': '事業内容', 'nav.founder': '代表', 'nav.roll': 'カメラロール',
+    'roll.h': '最近のラボのデスク', 'roll.hm': '写真をドラッグしてみて 👆', 'roll.ht': '横にスワイプ 👉',
+    'r1': 'オープンしました', 'r2': 'ひとつだけ、さくらんぼじゃない', 'r3': 'サンプルにはまず番号を', 'r4': 'サンプルには、いつもメモを', 'r5': '輪郭はわざとぼかして', 'r6': '頬は広く、目の下まで', 'r7': 'ガラスのようなツヤ', 'r8': '溶かして、注いで、固める',
+    'ct.dm': 'メールが面倒ならインスタのDMでもどうぞ 💌', 'nav.notice': '公告', 'nav.ask': 'お問い合わせ',
     'hero.sub': '原料から完成品まで、<br>色彩化粧品のすべての工程を担います。',
     's1': '原料', 's2': '秤量', 's3': '製造', 's4': '充填', 's5': '検品', 's6': '包装', 's7': '完成',
     'c2': '処方は感覚ではなく、はかりで合わせます。',

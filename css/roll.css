@@ -1,0 +1,39 @@
+/* Lab camera roll: a messy pile of flash snapshots, taped down, draggable on desktop */
+.roll{background:var(--primer);padding:clamp(90px,14vh,170px) 0 clamp(60px,9vh,110px);overflow:hidden}
+.roll-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 40px}
+.roll-head .eyebrow,.roll-head .h2{grid-column:1}
+.roll-hint{grid-column:2;grid-row:2;margin:0;font-size:.95rem;color:var(--ink-2)}
+.hint-touch{display:none}
+.pile{position:relative;height:clamp(560px,78vh,860px);max-width:1400px;margin:clamp(24px,4vh,48px) auto 0}
+.card{position:absolute;margin:0;width:clamp(200px,20vw,300px);background:#fff;padding:10px 10px 0;box-shadow:0 1px 2px rgba(20,18,19,.18),0 18px 34px -18px rgba(20,18,19,.45);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;transition:box-shadow .25s}
+.card:active{cursor:grabbing;box-shadow:0 2px 4px rgba(20,18,19,.2),0 30px 50px -20px rgba(20,18,19,.5)}
+.card:focus-visible{outline:2px solid var(--rouge);outline-offset:4px}
+.card::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(232,226,218,.82);box-shadow:0 1px 1px rgba(20,18,19,.08);transform:rotate(var(--tape,-3deg))}
+.card img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;pointer-events:none;filter:contrast(1.04) saturate(.96)}
+.card figcaption{padding:10px 4px 12px;display:grid;gap:2px}
+.card figcaption b{font-family:var(--lat);font-weight:400;font-size:.98rem;letter-spacing:-.01em;color:var(--noir)}
+.card figcaption span{font-size:.82rem;color:var(--ink-2)}
+.c1{left:2%;top:6%;rotate:-6deg;--tape:4deg}
+.c2{left:17%;top:30%;rotate:4deg}
+.c3{left:31%;top:2%;rotate:-2deg;--tape:-6deg}
+.c4{left:44%;top:34%;rotate:7deg}
+.c5{left:56%;top:4%;rotate:-5deg;--tape:5deg}
+.c6{left:68%;top:30%;rotate:3deg}
+.c7{left:80%;top:6%;rotate:-8deg;--tape:2deg}
+.c8{left:74%;top:52%;rotate:5deg;width:clamp(180px,16vw,240px)}
+.roll-more{margin-top:clamp(20px,3vh,36px);text-align:right}
+.roll-more a{font-family:var(--lat);font-weight:300;letter-spacing:.04em;color:var(--cherry);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.dm-note{margin-top:18px;font-size:.95rem;opacity:.85}
+.dm-note a{color:inherit}
+@media (hover:none),(pointer:coarse){.roll .hint-mouse{display:none}.roll .hint-touch{display:inline}}
+@media (max-width:900px){
+  .roll-head{grid-template-columns:minmax(0,1fr)}
+  .roll-hint{grid-column:1;grid-row:auto}
+  .pile{height:auto;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px max(5vw,16px) 30px;scrollbar-width:none}
+  .pile::-webkit-scrollbar{display:none}
+  .card{position:relative;left:auto;top:auto;flex:0 0 auto;width:min(68vw,280px);scroll-snap-align:center;touch-action:auto;cursor:auto}
+  .c8{width:min(68vw,280px)}
+  .card:nth-child(odd){rotate:-2.5deg}.card:nth-child(even){rotate:2.5deg}
+  .roll-more{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
