@@ -1,6 +1,5 @@
 User-agent: *
+Disallow: /media/sns/
 Allow: /
 
 Sitemap: https://www.juddlabo.com/sitemap.xml
-User-agent: *
-Disallow: /media/sns/
