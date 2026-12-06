@@ -43,7 +43,10 @@ section{position:relative}
 .top[data-tone=light]{color:var(--noir)}
 .top.away{transform:translateY(-110%)}
 .wordmark{display:block;width:158px;aspect-ratio:1163/100;background:currentColor;-webkit-mask:url(../img/wordmark-noir.svg) center/contain no-repeat;mask:url(../img/wordmark-noir.svg) center/contain no-repeat}
-.brand{display:block;padding:10px 0}
+.brand{display:flex;align-items:center;gap:8px;padding:10px 0}
+.cherry{display:block;flex:none;width:38px;aspect-ratio:1;background:currentColor;-webkit-mask:url(../img/cherry.svg) center/contain no-repeat;mask:url(../img/cherry.svg) center/contain no-repeat}
+.foot .cherry{width:30px}
+.brand .cherry{background:#3A0E16}
 .menu{display:flex;align-items:center;gap:clamp(14px,2.1vw,34px);font-size:.9rem}
 .menu a{text-decoration:none;padding:10px 0;position:relative}
 .menu a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
