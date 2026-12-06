@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>relay</title><body>
+<script>
+(async()=>{const q=new URLSearchParams(location.search);const fs=(q.get('f')||'').split(',').filter(Boolean);const out=[];
+for(const f of fs){const r=await fetch(f,{cache:'no-store'});out.push(await r.blob());}
+if(window.opener){window.opener.postMessage({juddStory:out},'https://www.instagram.com');document.body.textContent='sent '+out.length;}else{document.body.textContent='no opener';}})();
+</script></body>
