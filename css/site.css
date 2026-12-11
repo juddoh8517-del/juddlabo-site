@@ -368,7 +368,7 @@ html:not(.anim) .kit-title{order:-1}
 .proc-steps li.done{color:rgba(20,18,19,.72)}
 .proc-steps li.soon{color:rgba(20,18,19,.26)}
 .proc-bar{display:block;height:1px;background:rgba(20,18,19,.18);position:relative}
-.proc-bar i{position:absolute;inset:-1px auto -1px 0;width:calc(100% * 4 / 7);background:var(--rouge);transform:scaleX(0);transform-origin:left}
+.proc-bar i{position:absolute;inset:-1px auto -1px 0;width:100%;background:var(--rouge);transform:scaleX(0);transform-origin:left}
 
 /* ---------- what we do ---------- */
 .work{padding:clamp(110px,17vh,210px) 0}

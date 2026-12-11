@@ -44,7 +44,7 @@ function run(){
 
   /* ---------- process: the footage scrubs with the scroll ---------- */
   const clips = $$('.clip'), vids = clips.map(c => $('video', c));
-  const dur = [3.4, 9.96, 10.54, 10.0, 5.0];    // step 01 is the live pigment (scroll length in 'seconds'), then usable seconds per clip
+  const dur = [3.4, 9.96, 10.54, 10.0, 5.0, 5.0, 5.0];    // step 01 is the live pigment (scroll length in 'seconds'), then usable seconds per clip
   const FADE = 0.6;                              // crossfade seconds
   const start = []; let acc = 0; dur.forEach((d, i) => { start[i] = acc; acc += d; }); const TOTAL = acc;
   const steps = $$('.proc-steps li[data-step]'), copies = $$('.proc-copy li'), lines = copies.map(li => $('.pc-en>span', li));
