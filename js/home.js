@@ -49,6 +49,7 @@ function run(){
   const start = []; let acc = 0; dur.forEach((d, i) => { start[i] = acc; acc += d; }); const TOTAL = acc;
   const steps = $$('.proc-steps li[data-step]'), copies = $$('.proc-copy li'), lines = copies.map(li => $('.pc-en>span', li));
   const head = $('.proc-head'), bar = $('.proc-bar i');
+  const NSTEP = steps.length;
   // load each clip whole as a blob, in order: seeking then works on any host and never stalls mid-scroll
   (async () => {
     for(const v of vids){
@@ -99,7 +100,10 @@ function run(){
     }
     powder.setProgress(T / dur[0]);
     showStep(+clips[cur].dataset.step);
-    bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, T / TOTAL)) + ')';
+    // the bar is cut in equal parts, one per step label, so the line always ends under the step on screen
+    const k = +clips[cur].dataset.step, own = clips.map((c, i) => i).filter(i => +clips[i].dataset.step === k);
+    const k0 = start[own[0]], kLen = own.reduce((s, i) => s + dur[i], 0);
+    bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, (k + Math.min(1, Math.max(0, (T - k0) / kLen))) / NSTEP)) + ')';
   };
 
   gsap.set(copies, { autoAlpha: 0 });
